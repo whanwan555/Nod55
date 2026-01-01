@@ -18,7 +18,7 @@ expertMode = true
 integrations = ["javascript_database:1.0.0"]
 
 [workflows]
-runButton = "Start App and Server"
+runButton = "Project"
 
 [[workflows.workflow]]
 name = "Project"
@@ -27,42 +27,21 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Start Server"
-
-[[workflows.workflow.tasks]]
-task = "workflow.run"
 args = "Start App and Server"
-
-[[workflows.workflow]]
-name = "Start Server"
-author = "agent"
-mode = "parallel"
-
-[workflows.workflow.metadata]
-outputType = "webview"
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "npm run dev"
-waitForPort = 5000
 
 [[workflows.workflow]]
 name = "Start App and Server"
 author = "agent"
 mode = "parallel"
 
+[workflows.workflow.metadata]
+outputType = "webview"
+
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "node server.js & npm run dev"
 waitForPort = 5000
 
-[workflows.workflow.metadata]
-outputType = "webview"
-
 [[ports]]
 localPort = 5000
 externalPort = 80
-
-[[ports]]
-localPort = 5001
-externalPort = 3001

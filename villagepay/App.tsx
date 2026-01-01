@@ -1,0 +1,150 @@
+import React, { useState } from 'react';
+import { Header } from './components/Header';
+import { PaymentCard } from './components/PaymentCard';
+import { SlipUpload } from './components/SlipUpload';
+import { PaymentForm } from './components/PaymentForm';
+import { AdminLogin } from './components/AdminLogin';
+import { AdminDashboard } from './components/AdminDashboard';
+import { VILLAGE_BANK_DETAILS, APP_CONFIG } from './constants';
+import { ToastMessage, PaymentMethod, AppView, PaymentRecord, AppConfig, BankDetails } from './types';
+
+function App() {
+  const [currentView, setCurrentView] = useState<AppView>('home');
+  const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('qr');
+  
+  // App Configuration State
+  const [appConfig, setAppConfig] = useState<AppConfig>(APP_CONFIG);
+  const [bankDetails, setBankDetails] = useState<BankDetails>(VILLAGE_BANK_DETAILS);
+  const [adminPin, setAdminPin] = useState('1234'); // Default PIN
+  
+  // Mock Data for Admin Dashboard - Initialized as empty
+  const [payments, setPayments] = useState<PaymentRecord[]>([]);
+
+  const addToast = (message: string, type: 'success' | 'error' | 'info' = 'success') => {
+    const id = Date.now();
+    setToasts(prev => [...prev, { id, message, type }]);
+    setTimeout(() => {
+      setToasts(prev => prev.filter(t => t.id !== id));
+    }, 3000);
+  };
+
+  const handleFormSubmit = (data: any) => {
+    // In a real app, this would be an API call
+    const newRecord: PaymentRecord = {
+        id: Date.now().toString(),
+        date: data.date || new Date().toISOString(),
+        houseNo: data.houseNo,
+        amount: parseFloat(data.amount),
+        method: data.method,
+        status: 'pending',
+        bank: data.bank
+    };
+    setPayments([newRecord, ...payments]);
+    addToast("บันทึกข้อมูลเรียบร้อยแล้ว", 'success');
+  };
+  
+  const handleUpdateSettings = (newConfig: AppConfig, newBankDetails: BankDetails) => {
+    setAppConfig(newConfig);
+    setBankDetails(newBankDetails);
+  };
+
+  // View Routing
+  if (currentView === 'admin-login') {
+      return (
+          <div className="min-h-screen bg-slate-50">
+              <Header villageName={appConfig.villageName} />
+              <AdminLogin 
+                correctPin={adminPin}
+                onLogin={() => setCurrentView('admin-dashboard')} 
+                onCancel={() => setCurrentView('home')} 
+              />
+          </div>
+      );
+  }
+
+  if (currentView === 'admin-dashboard') {
+      return (
+          <div className="min-h-screen bg-slate-50">
+              <Header villageName={appConfig.villageName} />
+              <AdminDashboard 
+                payments={payments}
+                currentConfig={appConfig}
+                currentBankDetails={bankDetails}
+                currentPin={adminPin}
+                onUpdateSettings={handleUpdateSettings}
+                onUpdatePin={setAdminPin}
+                onLogout={() => setCurrentView('home')}
+              />
+          </div>
+      );
+  }
+
+  // Home View (User Payment)
+  return (
+    <div className="min-h-screen bg-slate-50 pb-20">
+      <Header 
+        villageName={appConfig.villageName} 
+        onAdminClick={() => setCurrentView('admin-login')}
+      />
+      
+      <main className="max-w-md mx-auto px-4 pt-6 space-y-6">
+        <div className="text-center mb-6">
+          <h2 className="text-2xl font-bold text-slate-800">แจ้งชำระเงิน</h2>
+          <p className="text-slate-500 text-sm mt-1">
+            {paymentMethod === 'card' 
+              ? 'กรอกข้อมูลบัตรเครดิตเพื่อชำระเงิน' 
+              : 'กรุณาตรวจสอบความถูกต้องก่อนโอนเงิน'}
+          </p>
+        </div>
+
+        <PaymentCard 
+          details={bankDetails} 
+          config={appConfig}
+          selectedMethod={paymentMethod}
+          onMethodChange={setPaymentMethod}
+          onCopy={(msg) => addToast(msg)}
+        />
+
+        {(paymentMethod === 'bank' || paymentMethod === 'card') && (
+          <PaymentForm method={paymentMethod} onSubmit={handleFormSubmit} />
+        )}
+
+        {(paymentMethod === 'qr' || paymentMethod === 'bank') && (
+          <SlipUpload onUpload={(file) => console.log('File uploaded:', file)} />
+        )}
+
+        <div className="text-center mt-10 space-y-4">
+            <p className="text-xs text-slate-400">
+                หากมีข้อสงสัย กรุณาติดต่อสำนักงานนิติบุคคล<br/>
+                โทร 02-XXX-XXXX (เวลาทำการ 09:00 - 18:00 น.)
+            </p>
+        </div>
+      </main>
+
+      {/* Toast Notification */}
+      <div className="fixed bottom-6 left-0 right-0 flex flex-col items-center gap-2 pointer-events-none z-50 px-4">
+        {toasts.map(toast => (
+          <div 
+            key={toast.id}
+            className={`
+              pointer-events-auto px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 animate-fade-in-up
+              ${toast.type === 'success' ? 'bg-slate-800 text-white' : 'bg-red-500 text-white'}
+            `}
+          >
+            {toast.type === 'success' && (
+              <div className="bg-green-500 rounded-full p-0.5">
+                <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+            )}
+            <span className="text-sm font-medium">{toast.message}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default App;

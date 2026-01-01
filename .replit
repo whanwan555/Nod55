@@ -12,13 +12,14 @@ channel = "stable-24_11"
 run = ["node", "server.js"]
 deploymentTarget = "autoscale"
 ignorePorts = false
+build = ["sh", "-c", "npm install && npm run start"]
 
 [agent]
 expertMode = true
 integrations = ["javascript_database:1.0.0"]
 
 [workflows]
-runButton = "Project"
+runButton = "Start App and Server"
 
 [[workflows.workflow]]
 name = "Project"
@@ -36,6 +37,7 @@ args = "Start App and Server"
 [[workflows.workflow]]
 name = "Start Server"
 author = "agent"
+mode = "parallel"
 
 [workflows.workflow.metadata]
 outputType = "webview"
@@ -48,6 +50,7 @@ waitForPort = 5000
 [[workflows.workflow]]
 name = "Start App and Server"
 author = "agent"
+mode = "parallel"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
@@ -64,11 +67,3 @@ externalPort = 80
 [[ports]]
 localPort = 5001
 externalPort = 3001
-
-[[ports]]
-localPort = 5002
-externalPort = 3002
-
-[[ports]]
-localPort = 5174
-externalPort = 3000

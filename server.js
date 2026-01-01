@@ -78,10 +78,11 @@ app.post('/api/payments', async (req, res) => {
 });
 
 // Handle SPA routing: serve index.html for all non-API routes
-app.get('*', (req, res) => {
+app.get('(.*)', (req, res) => {
   res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
-app.listen(port, '0.0.0.0', () => {
-  console.log(`API Server running on port ${port}`);
+const serverPort = process.env.SERVER_PORT || 5001;
+app.listen(serverPort, '0.0.0.0', () => {
+  console.log(`API Server running on port ${serverPort}`);
 });

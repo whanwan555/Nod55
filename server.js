@@ -31,12 +31,14 @@ const initDb = async () => {
         id TEXT PRIMARY KEY,
         date TIMESTAMPTZ DEFAULT NOW(),
         house_no TEXT NOT NULL,
-        amount DECIMAL NOT NULL,
+        amount DECIMAL(12, 2) NOT NULL,
         method TEXT NOT NULL,
         status TEXT NOT NULL,
         bank TEXT,
         slip_url TEXT
-      )
+      );
+      CREATE INDEX IF NOT EXISTS idx_payments_date ON payments(date DESC);
+      CREATE INDEX IF NOT EXISTS idx_payments_house_no ON payments(house_no);
     `);
     console.log('Database initialized');
   } catch (err) {

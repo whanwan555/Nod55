@@ -13,10 +13,12 @@ function App() {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('qr');
   
+  // App Configuration State
   const [appConfig, setAppConfig] = useState<AppConfig>(APP_CONFIG);
   const [bankDetails, setBankDetails] = useState<BankDetails>(VILLAGE_BANK_DETAILS);
-  const [adminPin, setAdminPin] = useState('1234');
+  const [adminPin, setAdminPin] = useState('1234'); // Default PIN
   
+  // Mock Data for Admin Dashboard - Initialized as empty
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
 
   const addToast = (message: string, type: 'success' | 'error' | 'info' = 'success') => {
@@ -28,6 +30,7 @@ function App() {
   };
 
   const handleFormSubmit = (data: any) => {
+    // In a real app, this would be an API call
     const newRecord: PaymentRecord = {
         id: Date.now().toString(),
         date: data.date || new Date().toISOString(),
@@ -46,6 +49,7 @@ function App() {
     setBankDetails(newBankDetails);
   };
 
+  // View Routing
   if (currentView === 'admin-login') {
       return (
           <div className="min-h-screen bg-slate-50">
@@ -76,6 +80,7 @@ function App() {
       );
   }
 
+  // Home View (User Payment)
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
       <Header 
@@ -98,7 +103,7 @@ function App() {
           config={appConfig}
           selectedMethod={paymentMethod}
           onMethodChange={setPaymentMethod}
-          onCopy={(msg: string) => addToast(msg)}
+          onCopy={(msg) => addToast(msg)}
         />
 
         {(paymentMethod === 'bank' || paymentMethod === 'card') && (
@@ -106,7 +111,7 @@ function App() {
         )}
 
         {(paymentMethod === 'qr' || paymentMethod === 'bank') && (
-          <SlipUpload onUpload={(file: any) => console.log('File uploaded:', file)} />
+          <SlipUpload onUpload={(file) => console.log('File uploaded:', file)} />
         )}
 
         <div className="text-center mt-10 space-y-4">
@@ -117,6 +122,7 @@ function App() {
         </div>
       </main>
 
+      {/* Toast Notification */}
       <div className="fixed bottom-6 left-0 right-0 flex flex-col items-center gap-2 pointer-events-none z-50 px-4">
         {toasts.map(toast => (
           <div 

@@ -21,6 +21,7 @@ export const THAI_BANKS: BankOption[] = [
 export const APP_CONFIG = {
   villageName: "หมู่บ้านสุขใจวิลล่า3",
   paymentTitle: "ชำระค่าส่วนกลาง",
+  // In a real app, this would be the actual QR image asset
   qrPlaceholder: "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=PromptPay-Payload-Here",
   promptPayName: "น.ส. บุริมนาถ ยะติ และ นาย วิชัย แสนเพชร",
   promptPayID: "xxx-x-x0104-x",

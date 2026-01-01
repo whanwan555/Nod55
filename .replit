@@ -15,6 +15,7 @@ ignorePorts = false
 
 [agent]
 expertMode = true
+integrations = ["javascript_database:1.0.0"]
 
 [workflows]
 runButton = "Project"
@@ -28,6 +29,10 @@ author = "agent"
 task = "workflow.run"
 args = "Start Server"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start App and Server"
+
 [[workflows.workflow]]
 name = "Start Server"
 author = "agent"
@@ -40,13 +45,29 @@ task = "shell.exec"
 args = "npm run dev"
 waitForPort = 5000
 
+[[workflows.workflow]]
+name = "Start App and Server"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node server.js & npm run dev"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
 [[ports]]
 localPort = 5000
 externalPort = 80
 
 [[ports]]
-localPort = 5173
-externalPort = 5173
+localPort = 5001
+externalPort = 3001
+
+[[ports]]
+localPort = 5002
+externalPort = 3002
 
 [[ports]]
 localPort = 5174

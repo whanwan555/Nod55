@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { PaymentCard } from './components/PaymentCard';
 import { SlipUpload } from './components/SlipUpload';
@@ -18,8 +18,15 @@ function App() {
   const [bankDetails, setBankDetails] = useState<BankDetails>(VILLAGE_BANK_DETAILS);
   const [adminPin, setAdminPin] = useState('1234'); // Default PIN
   
-  // Mock Data for Admin Dashboard - Initialized as empty
+  // Payment Records State
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
+
+  useEffect(() => {
+    fetch('/api/payments')
+      .then(res => res.json())
+      .then(data => setPayments(data))
+      .catch(err => console.error('Error fetching payments:', err));
+  }, []);
 
   const addToast = (message: string, type: 'success' | 'error' | 'info' = 'success') => {
     const id = Date.now();
@@ -29,8 +36,7 @@ function App() {
     }, 3000);
   };
 
-  const handleFormSubmit = (data: any) => {
-    // In a real app, this would be an API call
+  const handleFormSubmit = async (data: any) => {
     const newRecord: PaymentRecord = {
         id: Date.now().toString(),
         date: data.date || new Date().toISOString(),
@@ -40,8 +46,22 @@ function App() {
         status: 'pending',
         bank: data.bank
     };
-    setPayments([newRecord, ...payments]);
-    addToast("บันทึกข้อมูลเรียบร้อยแล้ว", 'success');
+
+    try {
+      const res = await fetch('/api/payments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newRecord)
+      });
+      if (res.ok) {
+        setPayments([newRecord, ...payments]);
+        addToast("บันทึกข้อมูลเรียบร้อยแล้ว", 'success');
+      } else {
+        addToast("เกิดข้อผิดพลาดในการบันทึกข้อมูล", 'error');
+      }
+    } catch (err) {
+      addToast("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้", 'error');
+    }
   };
   
   const handleUpdateSettings = (newConfig: AppConfig, newBankDetails: BankDetails) => {

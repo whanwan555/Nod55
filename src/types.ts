@@ -39,4 +39,5 @@ export interface AppConfig {
   promptPayName: string;
   promptPayID: string;
   refNoExample: string;
+  contactPhone?: string;
 }

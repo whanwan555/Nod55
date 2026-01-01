@@ -24,5 +24,6 @@ export const APP_CONFIG = {
   qrPlaceholder: "/assets/qr-payment.jpg",
   promptPayName: "น.ส. บุริมนาถ ยะติ และ นาย วิชัย แสนเพชร",
   promptPayID: "xxx-x-x0104-x",
-  refNoExample: "004999228110382"
+  refNoExample: "004999228110382",
+  contactPhone: "02-xxx-xxxx"
 };

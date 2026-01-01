@@ -105,6 +105,7 @@ function App() {
     <div className="min-h-screen bg-slate-50 pb-20 font-sans">
       <Header 
         villageName={appConfig.villageName} 
+        contactPhone={appConfig.contactPhone}
         onAdminClick={() => setCurrentView('admin-login')}
       />
       
@@ -147,7 +148,7 @@ function App() {
                 หากมีข้อสงสัย กรุณาติดต่อสำนักงานนิติบุคคล
             </p>
             <p className="text-blue-600 font-bold mt-1 text-lg tracking-wide">
-                โทร 02-XXX-XXXX
+                โทร {appConfig.contactPhone || '02-XXX-XXXX'}
             </p>
             <p className="text-xs text-slate-400 mt-1">
                 (เวลาทำการ 09:00 - 18:00 น.)

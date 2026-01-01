@@ -215,6 +215,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <input type="text" className="w-full border rounded-lg p-2" value={configForm.promptPayID} onChange={e => setConfigForm({...configForm, promptPayID: e.target.value})} />
                </div>
                <div>
+                  <label className="block text-xs font-medium text-slate-500 mb-1">เบอร์โทรศัพท์ติดต่อ</label>
+                  <input type="text" className="w-full border rounded-lg p-2" value={configForm.contactPhone || ''} onChange={e => setConfigForm({...configForm, contactPhone: e.target.value})} placeholder="เช่น 02-xxx-xxxx" />
+               </div>
+               <div>
                   <label className="block text-xs font-medium text-slate-500 mb-1">ตัวอย่างเลขที่อ้างอิง (Ref No. Example)</label>
                   <input type="text" className="w-full border rounded-lg p-2" value={configForm.refNoExample} onChange={e => setConfigForm({...configForm, refNoExample: e.target.value})} />
                   <p className="text-[10px] text-slate-400 mt-1">แสดงใต้ QR Code เพื่อเป็นตัวอย่างให้ลูกบ้าน (เช่น 004999228110382)</p>

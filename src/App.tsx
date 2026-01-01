@@ -102,42 +102,55 @@ function App() {
 
   // Home View (User Payment)
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
+    <div className="min-h-screen bg-slate-50 pb-20 font-sans">
       <Header 
         villageName={appConfig.villageName} 
         onAdminClick={() => setCurrentView('admin-login')}
       />
       
-      <main className="max-w-md mx-auto px-4 pt-6 space-y-6">
-        <div className="text-center mb-6">
-          <h2 className="text-2xl font-bold text-slate-800">แจ้งชำระเงิน</h2>
-          <p className="text-slate-500 text-sm mt-1">
+      <main className="max-w-md mx-auto px-4 pt-8 space-y-8">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">แจ้งชำระเงิน</h2>
+          <p className="text-slate-500 text-sm mt-2">
             {paymentMethod === 'card' 
               ? 'กรอกข้อมูลบัตรเครดิตเพื่อชำระเงิน' 
               : 'กรุณาตรวจสอบความถูกต้องก่อนโอนเงิน'}
           </p>
         </div>
 
-        <PaymentCard 
-          details={bankDetails} 
-          config={appConfig}
-          selectedMethod={paymentMethod}
-          onMethodChange={setPaymentMethod}
-          onCopy={(msg) => addToast(msg)}
-        />
+        <div className="transition-all duration-300 transform">
+          <PaymentCard 
+            details={bankDetails} 
+            config={appConfig}
+            selectedMethod={paymentMethod}
+            onMethodChange={setPaymentMethod}
+            onCopy={(msg) => addToast(msg)}
+          />
+        </div>
 
-        {(paymentMethod === 'bank' || paymentMethod === 'card') && (
-          <PaymentForm method={paymentMethod} onSubmit={handleFormSubmit} />
-        )}
+        <div className="space-y-6">
+          {(paymentMethod === 'bank' || paymentMethod === 'card') && (
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <PaymentForm method={paymentMethod} onSubmit={handleFormSubmit} />
+            </div>
+          )}
 
-        {(paymentMethod === 'qr' || paymentMethod === 'bank') && (
-          <SlipUpload onUpload={(file) => console.log('File uploaded:', file)} />
-        )}
+          {(paymentMethod === 'qr' || paymentMethod === 'bank') && (
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <SlipUpload onUpload={(file) => console.log('File uploaded:', file)} />
+            </div>
+          )}
+        </div>
 
-        <div className="text-center mt-10 space-y-4">
-            <p className="text-xs text-slate-400">
-                หากมีข้อสงสัย กรุณาติดต่อสำนักงานนิติบุคคล<br/>
-                โทร 02-XXX-XXXX (เวลาทำการ 09:00 - 18:00 น.)
+        <div className="text-center mt-12 py-8 border-t border-slate-200">
+            <p className="text-sm text-slate-500 font-medium">
+                หากมีข้อสงสัย กรุณาติดต่อสำนักงานนิติบุคคล
+            </p>
+            <p className="text-blue-600 font-bold mt-1 text-lg tracking-wide">
+                โทร 02-XXX-XXXX
+            </p>
+            <p className="text-xs text-slate-400 mt-1">
+                (เวลาทำการ 09:00 - 18:00 น.)
             </p>
         </div>
       </main>

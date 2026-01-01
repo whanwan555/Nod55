@@ -8,17 +8,17 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ villageName, onAdminClick }) => {
   return (
-    <header className="bg-white border-b border-slate-200 sticky top-0 z-10">
-      <div className="max-w-md mx-auto px-4 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="bg-blue-600 p-2 rounded-lg text-white shadow-md">
-            <Home size={24} />
+    <header className="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+      <div className="max-w-md mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <div className="bg-gradient-to-br from-blue-600 to-blue-700 p-2.5 rounded-xl text-white shadow-lg shadow-blue-200">
+            <Home size={22} strokeWidth={2.5} />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-slate-800 leading-tight">
+            <h1 className="text-lg font-extrabold text-slate-900 leading-tight tracking-tight">
               {villageName}
             </h1>
-            <p className="text-xs text-slate-500 font-medium">ระบบรับชำระเงินออนไลน์</p>
+            <p className="text-[10px] text-blue-600 font-bold uppercase tracking-widest">Village Payment</p>
           </div>
         </div>
         
